@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QR con página embebida de imágenes</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#f6f7fb; padding:20px; }
+  h1 { font-size: 20px; margin-bottom: 12px; text-align: center; }
+  #qrCanvas { background: white; border-radius: 8px; display: block; margin: 0 auto; }
+  .note { text-align: center; margin-top: 12px; font-size: 14px; color: #444; }
+</style>
+</head>
+<body>
+  <h1>QR con página embebida de imágenes</h1>
+  <canvas id="qrCanvas" width="400" height="400"></canvas>
+  <p class="note">Escanea el QR para abrir la galería con todas las imágenes.</p>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script>
+    const htmlContent = `<!doctype html><html lang='es'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width, initial-scale=1'/><title>Galería de Imágenes</title><style>body{font-family:Arial,sans-serif;background:#f6f7fb;margin:0;padding:20px;}h1{text-align:center;margin-bottom:10px;} .images{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;} .images img{max-width:45vw;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.2);}</style></head><body><h1>Galería de Imágenes</h1><div class='images'><img src='https://i.postimg.cc/3y1TFQs9/61kxi-BSxr-EL.jpg' alt='Imagen 1'/><img src='https://i.postimg.cc/87hDs6w2/GAR089.jpg' alt='Imagen 2'/><img src='https://i.postimg.cc/CRySFNCC/GAR089-4.jpg' alt='Imagen 3'/></div></body></html>`;
+
+    function base64Encode(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+    const dataUrl = 'data:text/html;base64,' + base64Encode(htmlContent);
+
+    const qr = new QRious({
+      element: document.getElementById('qrCanvas'),
+      value: dataUrl,
+      size: 400,
+      level: 'Q'
+    });
+  </script>
+</body>
+</html>
